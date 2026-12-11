@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-202305-0BC0-GovindarajanAlphaTriangleIntegrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that every entry of Govindarajan’s alpha triangle is an integer. For all nonnegative integers $m$ and $z$,\n$$\n\\alpha_{m,z}\\in\\mathbb{Z}.\n$$",
+          "title": "Govindarajan’s conjecture on integrality of the alpha triangle",
+          "value": "The conjecture identifies an integer coefficient property of the normalized polynomials that count higher-dimensional Ferrers diagrams on labelled axes."
+        },
+        "zh": {
+          "statement": "证明 Govindarajan 的阿尔法三角形中每一项都是整数。对所有非负整数 $m$ 和 $z$，\n$$\n\\alpha_{m,z}\\in\\mathbb{Z}.\n$$",
+          "title": "Govindarajan 的阿尔法三角形整系数猜想",
+          "value": "该猜想刻画了带标号坐标轴上的高维 Ferrers 图计数多项式在归一化后的系数整性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Suresh Govindarajan"
+        ],
+        "locator": "Section Three, subsection One, Conjecture Three dot One and the preceding Equation Three dot One, printed page sixteen.",
+        "path": "README.md",
+        "prior_credit": "Suresh Govindarajan stated the coefficient integrality conjecture in the cited preprint. TrureTuring established the expansion of the normalized row by skeletons and verified that it represents the diagram counts.",
+        "revision": "c5c062bd09aed2e6d90b6e9b1ffc83d1d9b6f484",
+        "sha256": "14b5096b036c2d15844f120370656f55bbb0e332f96a5d87a6808f80efe5c959"
+      },
+      "state": "preparing",
+      "target_digest": "d68670f06590233dd0eca081e572dc167f8cdeb133c54dab7bd3251b2b78dd0a"
+    }
+  }
 }
