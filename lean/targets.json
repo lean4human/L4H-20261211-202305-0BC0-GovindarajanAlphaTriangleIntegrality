@@ -24,6 +24,30 @@
           "value": "该猜想刻画了带标号坐标轴上的高维 Ferrers 图计数多项式在归一化后的系数整性。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero axes only the empty extra set is possible. The zeroth row equals the constant one. The exponent reaches zero at twice the row index, and larger indices return zero under the paper's convention.",
+        "correspondence": {
+          "conclusion": "Every nonnegative row and entry index gives a rational entry equal to the rational image of some integer. The frozen target states the conjecture in the positive direction.",
+          "correspondence": "Coordinate multiplicities identify multisets of labelled axes with lattice nodes. The row evaluations and degree bound select the paper's polynomial, and the conditional coefficient agrees with its row convention.",
+          "definitions": "Equation Two dot Nine supplies the standard diagram. Proposition Two dot Six defines the labelled count by extra nodes. Equation Three dot One fixes the normalization, the reversed coefficient order and the zero extension.",
+          "hypotheses": "Every row and every axis count is natural. The count fixes the origin and all labelled unit vectors, includes exactly the prescribed number of extra nodes and imposes coordinatewise lower closure.",
+          "reviewer": "site-review-mOIP7eEjh4yN5Dy1wLS-M5Ql2LktXfzePsKzJJXfeYY",
+          "scope": "The target covers every coefficient of every normalized row, together with the specified zero extension. The beta decomposition and Meeussen's Hermite column identity have their own conjecture statements in the paper.",
+          "source_statement": "Suresh Govindarajan asks for integrality of every alpha entry in Conjecture Three dot One of the first arXiv version. Observation six in subsection Two dot Five states the same assertion for the normalized polynomial."
+        },
+        "dependencies": "The target imports Mathlib for finite sets, multisets, cardinality, polynomials and number casts. The source identification uses Govindarajan's diagram definitions and row equations. The fixed TrureTuring evaluation and degree declarations corroborate the row identification.",
+        "domains": "Diagram coordinates, row and axis counts and coefficient indices are natural numbers. Rows are rational polynomials and each witness to integrality is a signed integer.",
+        "evidence": {
+          "audit_sha256": "81223f9ce1e280be492e959cb5e2b5bd7c34bcf8395fbc1e5c41afdf7087696a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8ff8c7aa4c72ec6326f099f9a6cc606cb0c21cedc9181249058c9995a123c33b"
+        },
+        "nonvacuity": "Proposition Two dot Six describes the actual diagrams. The finite binomial expansion in Equation Two dot Eleven supplies rational rows, and their evaluations on the infinitely many natural arguments determine the rows uniquely. The integer-coefficient conclusion is an additional requirement on those rows.",
+        "preparer": "site-publication-c5c062bd09aed2e6d90b6e9b1ffc83d1d9b6f484",
+        "reviewer": "site-review-mOIP7eEjh4yN5Dy1wLS-M5Ql2LktXfzePsKzJJXfeYY",
+        "source_sha256": "14b5096b036c2d15844f120370656f55bbb0e332f96a5d87a6808f80efe5c959",
+        "target_digest": "d68670f06590233dd0eca081e572dc167f8cdeb133c54dab7bd3251b2b78dd0a"
+      },
       "source": {
         "authors": [
           "Suresh Govindarajan"
@@ -34,7 +58,7 @@
         "revision": "c5c062bd09aed2e6d90b6e9b1ffc83d1d9b6f484",
         "sha256": "14b5096b036c2d15844f120370656f55bbb0e332f96a5d87a6808f80efe5c959"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d68670f06590233dd0eca081e572dc167f8cdeb133c54dab7bd3251b2b78dd0a"
     }
   }
