@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty extra set gives the unique standard diagram in every dimension. With zero axes the empty multiset is the only lattice node and the additional node count must be zero for a diagram to exist.",
+      "clause": "labelled-diagram-count",
+      "conclusion": "Adjoining the zero vector and all labelled unit vectors gives precisely the paper's strict Ferrers diagrams. Removing those forced nodes recovers exactly the counted finite sets.",
+      "definitions": "A multiset of labelled axes records one natural coordinate multiplicity per axis. Multiset inclusion is coordinatewise order, and multiset cardinality is the sum of the coordinates.",
+      "dependencies": "The count uses Mathlib multiset order, finite-set cardinality and subtype cardinality. The combinatorial identification uses the standard diagram in Equation Two dot Nine and Proposition Two dot Six.",
+      "hypotheses": "A valid extra-node set has exactly the specified size and consists of nodes of total coordinate sum at least two. Every smaller node of that size class below a selected node is also present.",
+      "nonvacuity": "Within a valid set, a node of total size at least two forces a chain of selected nodes of every size from two through its own size. This bounds the total size of every selected node by one more than the number of selected nodes, so the subtype counted is finite.",
+      "quantifiers": "The count is defined for each natural number of axes and each natural number of additional nodes. The closure condition applies to every selected node and every submultiset of it of size at least two.",
+      "scope_and_credit": "Proposition Two dot Six counts distinct labelled Ferrers diagrams, consistent with its discussion of orbits under axis permutations. The target preserves each labelled diagram as one object.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At row zero the normalization is one, and the row takes value one at every natural axis count. At axis count zero, all positive rows evaluate to zero.",
+      "clause": "normalized-row-evaluations",
+      "conclusion": "The rational value at each natural axis count is the actual labelled count multiplied by the stated normalization, in agreement with the sixth observation after Equation Two dot Eleven and with Equation Three dot One.",
+      "definitions": "The row indexed by the number of extra nodes is evaluated at the axis count cast to the rationals. The multiplier is the even double factorial, expressed as a power of two times the factorial of the row index.",
+      "dependencies": "The source is Equation Two dot Eleven and the following sixth observation. The fixed TrureTuring row evaluation theorem gives the same normalization of the same labelled count.",
+      "hypotheses": "The evaluation is tied to the labelled diagram count from the first clause. The paper's number of nodes is the row index plus the axis count plus one.",
+      "nonvacuity": "The finite binomial expansion gives a rational polynomial with the required evaluations for each row, so the evaluation conjunct is realizable apart from the conjectured integrality.",
+      "quantifiers": "A single indexed family of rational polynomials must satisfy the row evaluation identity for every natural row index and every natural axis count.",
+      "scope_and_credit": "The normalization is Govindarajan's. The TrureTuring evaluation result identifies the rational row for the diagram count and serves as background for this conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound is zero for the zeroth row, whose constant value is one. For positive rows the constant term is zero by evaluation at zero, while the paper fixes the leading coefficient at one.",
+      "clause": "row-degree-and-identification",
+      "conclusion": "The target's family is uniquely determined by the paper's evaluations, and the degree bound gives the stated range for reading its coefficients. In particular the candidate row inherits the leading coefficient one stated after Equation Three dot One.",
+      "definitions": "The row is a rational polynomial of degree at most twice the number of extra nodes. Any two candidates agree at all natural axis counts and therefore coincide.",
+      "dependencies": "The finite binomial expansion and the sentence following Equation Three dot One establish the paper's row description. The fixed TrureTuring degree theorem supplies the same bound.",
+      "hypotheses": "The degree bound is conjoined with the prescribed evaluations at all natural arguments. The paper's finite binomial expansion has no term of degree above twice the row index.",
+      "nonvacuity": "Existence follows from the finite binomial expansion. For uniqueness, the difference of two rational polynomials agreeing on all natural inputs has infinitely many distinct rational roots and must be zero.",
+      "quantifiers": "The natural degree bound holds for every natural index of the same row family required by the preceding evaluation conjunct.",
+      "scope_and_credit": "Govindarajan presents the polynomial expansion as established and the coefficient integrality as conjectural. Requiring this bound on the evaluation-identified row preserves the intended row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero reads the leading coefficient, the last in-range index reads the constant coefficient, and every index beyond it gives zero. Row zero has one in-range coefficient.",
+      "clause": "reversed-coefficients-and-zero-extension",
+      "conclusion": "Starting with the highest power at entry index zero and ending at the constant term, the Lean expression reads the coefficients in the same order as the paper.",
+      "definitions": "Within the row, the coefficient is taken at twice the row index minus the entry index, as in Equation Three dot One. Outside the row the entry is defined as rational zero.",
+      "dependencies": "The definition uses Mathlib polynomial coefficients and the guard implements the explicit zero extension following Govindarajan's Equation Three dot One.",
+      "hypotheses": "The in-range condition means the entry index is at most twice the row index. The natural subtraction in the coefficient index is used precisely in that branch.",
+      "nonvacuity": "The degree bound covers the entire ordinary power expansion of the identified row. The guard ensures a large entry index always selects zero.",
+      "quantifiers": "For every natural row and entry index, the conditional coefficient expression selects the in-range coefficient or the prescribed zero for that position.",
+      "scope_and_credit": "The indexing convention comes from the original definition of the alpha triangle. It is used for all rows, including the zeroth row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every out-of-row zero has integer witness zero. The zeroth row has leading entry one, and the in-range constant entry of a positive row is zero.",
+      "clause": "all-entries-integral",
+      "conclusion": "The proposition asserts integrality of each entry in the positive direction. It allows negative integer entries, consistent with the paper's statement.",
+      "definitions": "The entry is rational, so equality with the rational image of a signed integer expresses the claimed integrality.",
+      "dependencies": "This clause is the assertion of Conjecture Three dot One and the equivalent statement after Equation Two dot Eleven. The beta identity is a separate question.",
+      "hypotheses": "The claim is about the same uniquely identified normalized row family that fulfills the count evaluations and degree bound. The entry uses the declared zero extension.",
+      "nonvacuity": "The count and evaluation conditions fix the coefficients independently of the witnesses. Requiring signed integer witnesses for the identified rational coefficients gives the substantive conjecture.",
+      "quantifiers": "For every natural row index and every natural entry index there is an integer witness, which may depend on both indices.",
+      "scope_and_credit": "Govindarajan is the proposer of this all-entry conjecture. The fixed Meeussen Hermite result concerns a signed transform defining the first beta column.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8ff8c7aa4c72ec6326f099f9a6cc606cb0c21cedc9181249058c9995a123c33b",
+  "repository": "lean4human/L4H-20261211-202305-0BC0-GovindarajanAlphaTriangleIntegrality",
+  "reviewer_operation": "site-review-mOIP7eEjh4yN5Dy1wLS-M5Ql2LktXfzePsKzJJXfeYY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "In arXiv first version, Equation Two dot Nine and Proposition Two dot Six fix the standard diagram and the labelled extra-node count. Equation Two dot Eleven and the sixth observation following it give the rational polynomial and state coefficient integrality as a conjecture. Equation Three dot One fixes the normalization and the numbering by descending powers, followed by the zero extension and Conjecture Three dot One for all entries. The frozen manuscript and Lean target retain each of these conditions. Existence of rational rows follows from the finite binomial expansion and agreement on every natural argument identifies the unique row, so the existential quantifier in Lean selects the same object for the integrality assertion.",
+  "source_digest": "14b5096b036c2d15844f120370656f55bbb0e332f96a5d87a6808f80efe5c959",
+  "target_id": "proposition"
+}
