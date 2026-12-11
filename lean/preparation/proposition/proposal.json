@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For nonnegative integers $m$ and $r$, let $A_m(r)=a_{m+r+1,r}$ count the finite coordinatewise lower ideals of $\\mathbb{N}^r$ containing the origin, the $r$ labelled unit vectors and exactly $m$ additional lattice points. The count distinguishes diagrams on the labelled axes.",
+      "id": "labelled-diagram-count",
+      "lean_fragment": "  let idealCount (r m : ℕ) : ℕ :=\n    Nat.card {D : Finset (Multiset (Fin r)) //\n      D.card = m ∧\n        ∀ x ∈ D, 2 ≤ x.card ∧ ∀ y ≤ x, 2 ≤ y.card → y ∈ D}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $g_m$ be the unique polynomial over $\\mathbb{Q}$ of degree at most $2m$ whose value at every nonnegative integer $r$ is $(2m)!!\\,A_m(r)$, with $(2m)!!=2^m m!$. Define the row by",
+      "id": "normalized-row-evaluations",
+      "lean_fragment": "  ∃ rows : ℕ → Polynomial ℚ,\n    (∀ m r : ℕ, (rows m).eval (r : ℚ) =\n      2 ^ m * (m.factorial : ℚ) * (idealCount r m : ℚ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $g_m$ be the unique polynomial over $\\mathbb{Q}$ of degree at most $2m$ whose value at every nonnegative integer $r$ is $(2m)!!\\,A_m(r)$, with $(2m)!!=2^m m!$. Define the row by",
+      "id": "row-degree-and-identification",
+      "lean_fragment": "  ∃ rows : ℕ → Polynomial ℚ,\n    (∀ m r : ℕ, (rows m).eval (r : ℚ) =\n      2 ^ m * (m.factorial : ℚ) * (idealCount r m : ℚ)) ∧\n    (∀ m : ℕ, (rows m).natDegree ≤ 2 * m) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\ng_m(X)=\\sum_{z=0}^{2m}\\alpha_{m,z}\\,X^{2m-z}.\n$$\nSet $\\alpha_{m,z}=0$ for $z>2m$. The indexing includes $m=0$ and $z=0$.",
+      "id": "reversed-coefficients-and-zero-extension",
+      "lean_fragment": "    ∀ m z : ℕ, ∃ a : ℤ,\n      (if z ≤ 2 * m then (rows m).coeff (2 * m - z) else 0) = (a : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every entry of Govindarajan’s alpha triangle is an integer. For all nonnegative integers $m$ and $z$,\n$$\n\\alpha_{m,z}\\in\\mathbb{Z}.\n$$",
+      "id": "all-entries-integral",
+      "lean_fragment": "    ∀ m z : ℕ, ∃ a : ℤ,\n      (if z ≤ 2 * m then (rows m).coeff (2 * m - z) else 0) = (a : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c5c062bd09aed2e6d90b6e9b1ffc83d1d9b6f484",
+  "reading": {
+    "en": {
+      "contribution": "The target represents each diagram by its extra nodes, specifies each normalized rational row by its natural number evaluations and degree bound, and states integer membership for every coefficient of the alpha triangle.",
+      "credit": "Suresh Govindarajan stated the conjecture in the first arXiv version of Notes on higher-dimensional partitions. TrureTuring formalized the normalized row by a sum over skeletons and proved its evaluation and degree properties.",
+      "motivation": "The polynomial rows encode counts of higher-dimensional Ferrers diagrams on labelled coordinate axes. The conjecture asks whether the chosen normalization makes every coefficient in the ordinary power expansion integral.",
+      "statement": "Prove that every entry of Govindarajan’s alpha triangle is an integer. For all nonnegative integers $m$ and $z$,\n$$\n\\alpha_{m,z}\\in\\mathbb{Z}.\n$$",
+      "title": "Govindarajan’s conjecture on integrality of the alpha triangle"
+    },
+    "zh": {
+      "contribution": "形式化目标用额外格点表示 Ferrers 图，以自然数处的取值和次数界指定归一化的有理行多项式，并断言阿尔法三角形每个位置的系数都属于整数。",
+      "credit": "Suresh Govindarajan 在《Notes on higher-dimensional partitions》的 arXiv 第一版中提出此猜想。TrureTuring 形式化了以骨架求和表示的归一化行，并证明了它的取值和次数性质。",
+      "motivation": "行多项式编码带标号坐标轴上的高维 Ferrers 图计数。猜想询问，按论文给定的因子归一化后，普通幂基展开的每个系数是否都是整数。",
+      "statement": "证明 Govindarajan 的阿尔法三角形中每一项都是整数。对所有非负整数 $m$ 和 $z$，\n$$\n\\alpha_{m,z}\\in\\mathbb{Z}.\n$$",
+      "title": "Govindarajan 的阿尔法三角形整系数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-202305-0BC0-GovindarajanAlphaTriangleIntegrality",
+  "review_scope": {
+    "boundary_cases": "At zero axes only the empty extra set is possible. The zeroth row equals the constant one. The exponent reaches zero at twice the row index, and larger indices return zero under the paper's convention.",
+    "correspondence": {
+      "conclusion": "Every nonnegative row and entry index gives a rational entry equal to the rational image of some integer. The frozen target states the conjecture in the positive direction.",
+      "correspondence": "Coordinate multiplicities identify multisets of labelled axes with lattice nodes. The row evaluations and degree bound select the paper's polynomial, and the conditional coefficient agrees with its row convention.",
+      "definitions": "Equation Two dot Nine supplies the standard diagram. Proposition Two dot Six defines the labelled count by extra nodes. Equation Three dot One fixes the normalization, the reversed coefficient order and the zero extension.",
+      "hypotheses": "Every row and every axis count is natural. The count fixes the origin and all labelled unit vectors, includes exactly the prescribed number of extra nodes and imposes coordinatewise lower closure.",
+      "reviewer": "site-review-mOIP7eEjh4yN5Dy1wLS-M5Ql2LktXfzePsKzJJXfeYY",
+      "scope": "The target covers every coefficient of every normalized row, together with the specified zero extension. The beta decomposition and Meeussen's Hermite column identity have their own conjecture statements in the paper.",
+      "source_statement": "Suresh Govindarajan asks for integrality of every alpha entry in Conjecture Three dot One of the first arXiv version. Observation six in subsection Two dot Five states the same assertion for the normalized polynomial."
+    },
+    "dependencies": "The target imports Mathlib for finite sets, multisets, cardinality, polynomials and number casts. The source identification uses Govindarajan's diagram definitions and row equations. The fixed TrureTuring evaluation and degree declarations corroborate the row identification.",
+    "domains": "Diagram coordinates, row and axis counts and coefficient indices are natural numbers. Rows are rational polynomials and each witness to integrality is a signed integer.",
+    "nonvacuity": "Proposition Two dot Six describes the actual diagrams. The finite binomial expansion in Equation Two dot Eleven supplies rational rows, and their evaluations on the infinitely many natural arguments determine the rows uniquely. The integer-coefficient conclusion is an additional requirement on those rows.",
+    "preparer": "site-publication-c5c062bd09aed2e6d90b6e9b1ffc83d1d9b6f484",
+    "reviewer": "site-review-mOIP7eEjh4yN5Dy1wLS-M5Ql2LktXfzePsKzJJXfeYY",
+    "source_sha256": "14b5096b036c2d15844f120370656f55bbb0e332f96a5d87a6808f80efe5c959",
+    "target_digest": "d68670f06590233dd0eca081e572dc167f8cdeb133c54dab7bd3251b2b78dd0a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Suresh Govindarajan"
+    ],
+    "locator": "Section Three, subsection One, Conjecture Three dot One and the preceding Equation Three dot One, printed page sixteen.",
+    "path": "README.md",
+    "prior_credit": "Suresh Govindarajan stated the coefficient integrality conjecture in the cited preprint. TrureTuring established the expansion of the normalized row by skeletons and verified that it represents the diagram counts.",
+    "revision": "c5c062bd09aed2e6d90b6e9b1ffc83d1d9b6f484",
+    "sha256": "14b5096b036c2d15844f120370656f55bbb0e332f96a5d87a6808f80efe5c959"
+  },
+  "source_digest": "14b5096b036c2d15844f120370656f55bbb0e332f96a5d87a6808f80efe5c959",
+  "sources": {
+    "README.md": {
+      "sha256": "14b5096b036c2d15844f120370656f55bbb0e332f96a5d87a6808f80efe5c959"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let idealCount (r m : ℕ) : ℕ :=\n    Nat.card {D : Finset (Multiset (Fin r)) //\n      D.card = m ∧\n        ∀ x ∈ D, 2 ≤ x.card ∧ ∀ y ≤ x, 2 ≤ y.card → y ∈ D}\n  ∃ rows : ℕ → Polynomial ℚ,\n    (∀ m r : ℕ, (rows m).eval (r : ℚ) =\n      2 ^ m * (m.factorial : ℚ) * (idealCount r m : ℚ)) ∧\n    (∀ m : ℕ, (rows m).natDegree ≤ 2 * m) ∧\n    ∀ m z : ℕ, ∃ a : ℤ,\n      (if z ≤ 2 * m then (rows m).coeff (2 * m - z) else 0) = (a : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "d68670f06590233dd0eca081e572dc167f8cdeb133c54dab7bd3251b2b78dd0a"
+  },
+  "target_id": "proposition"
+}
