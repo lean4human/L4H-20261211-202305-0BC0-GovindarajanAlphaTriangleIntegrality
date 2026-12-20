@@ -574,7 +574,7 @@ private lemma descFactorial_prod_eq0BC0 (r k : ℕ) :
   rw [descFactorial_prod_eq_desc0BC0]
   exact_mod_cast (Nat.descFactorial_eq_factorial_mul_choose r k).trans (Nat.mul_comm _ _)
 
-theorem wishpool_proof : wishpool_target_prop := by
+theorem wishpool_solution : wishpool_target_prop := by
   dsimp [wishpool_target_prop]
   let coeffN (m k : ℕ) : ℕ :=
     (2 ^ m * m.factorial * Nat.card (FullIdeal0BC0 k m)) / k.factorial
